@@ -8,14 +8,18 @@
 import SwiftUI
 
 struct ContentView: View {
+    @State var gamesViewModel = GamesViewModel().getGames()
     var body: some View {
-        VStack {
-            Image(systemName: "globe")
-                .imageScale(.large)
-                .foregroundStyle(.tint)
-            Text("Hello, world!")
-        }
-        .padding()
+        List {
+            ForEach(gamesViewModel) { game in
+                CardView(image: game.image, name: game.name, console: game.console, price: String(game.price))
+                    .padding(.trailing)
+                    .background(Color.cyan)
+                    .cornerRadius(15)
+                    .padding(4)
+                    .listRowInsets(EdgeInsets())
+            }
+        }.listStyle(PlainListStyle())
     }
 }
 
